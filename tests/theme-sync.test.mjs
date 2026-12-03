@@ -17,7 +17,7 @@ const runtimeFixtures = [
     extraDependencies: { 308: {}, 310: {} },
   },
   {
-    label: "Paseo 0.18.1",
+    label: "Paseo 0.18.1–0.19.0",
     file: "./fixtures/paseo-0.18.1-runtime.txt",
     extraDependencies: { 310: {}, 312: {} },
   },
