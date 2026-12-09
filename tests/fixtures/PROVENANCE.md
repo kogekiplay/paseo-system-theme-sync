@@ -26,6 +26,12 @@ Paseo 0.19.0 bundles the same runtime as Metro module 317 (dependencies `[174,30
 
 Its trimmed module SHA-256 is `fcb0915008f5cd10383c1823cb9a84c8f6773f6ebdd3a35ec3cb04b4bac092a8`. Its module factory body is byte-for-byte identical to `paseo-0.18.1-runtime.txt` (only the Metro module ID and dependency IDs shifted), so 0.18.1 and 0.19.0 share `paseo-0.18.1-runtime.txt`. `AppearanceProvider`, the registered theme class names, and the settings storage keys remain unchanged.
 
+`paseo-0.20.2-runtime.txt` is the unchanged Metro module 167 (dependencies `[168,285,288,290,163]`) from the locally installed Paseo 0.20.2 app:
+
+`/Applications/Paseo.app/Contents/Resources/app-dist/_expo/static/js/web/index-3a4b62f5e7cd7ad6e1b9292f34632a40.js`
+
+Its trimmed SHA-256 is `a6d28cf528d8e1216caf3db33be6faac15b176260def323bc975f1e66631717c`. Paseo 0.20.2 still uses `react-native-unistyles` 3.2.4 (MIT) with Paseo's `patches/react-native-unistyles+3.2.4.patch`, but Metro's inline requires rewrite dependency accesses to inline `r(d[...])` calls and reorder the dependency IDs, so 0.20.2 is kept as a separate fixture. `setTheme`, `setAdaptiveThemes`, and `updateTheme`, `AppearanceProvider`, all 9 registered theme class names, and the settings storage keys remain unchanged.
+
 Upstream sources:
 
 - https://github.com/getpaseo/paseo/blob/v0.15.4/packages/app/src/appearance/provider.tsx
@@ -35,4 +41,6 @@ Upstream sources:
 - https://github.com/getpaseo/paseo/blob/v0.18.1/patches/react-native-unistyles+3.2.4.patch
 - https://github.com/getpaseo/paseo/blob/v0.19.0/packages/app/src/appearance/provider.tsx
 - https://github.com/getpaseo/paseo/blob/v0.19.0/patches/react-native-unistyles+3.2.4.patch
+- https://github.com/getpaseo/paseo/blob/v0.20.2/packages/app/src/appearance/provider.tsx
+- https://github.com/getpaseo/paseo/blob/v0.20.2/patches/react-native-unistyles+3.2.4.patch
 - https://github.com/jpudysz/react-native-unistyles/blob/v3.2.4/src/web/runtime.ts

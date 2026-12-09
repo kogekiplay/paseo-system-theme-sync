@@ -5,21 +5,42 @@ import { JSDOM } from "jsdom";
 import { install } from "../client/web";
 
 const key = "@paseo:app-settings";
-const sharedDependencies = {
-  166: { UnistyleDependency: { Theme: 0, ThemeName: 1, AdaptiveThemes: 2 } },
-  296: { ColorScheme: { Light: "light", Dark: "dark", Unspecified: "unknown" } },
-  179: { isServer: () => false, schemeToTheme: (name) => name, error: (message) => new Error(message) },
-};
+const unistyleDependency = { UnistyleDependency: { Theme: 0, ThemeName: 1, AdaptiveThemes: 2 } };
+const colorScheme = { ColorScheme: { Light: "light", Dark: "dark", Unspecified: "unknown" } };
+const runtimeUtils = { isServer: () => false, schemeToTheme: (name) => name, error: (message) => new Error(message) };
 const runtimeFixtures = [
   {
     label: "Paseo 0.15.4–0.17.1",
     file: "./fixtures/paseo-0.15.4-runtime.txt",
-    extraDependencies: { 308: {}, 310: {} },
+    dependencies: {
+      166: unistyleDependency,
+      296: colorScheme,
+      308: {},
+      310: {},
+      179: runtimeUtils,
+    },
   },
   {
     label: "Paseo 0.18.1–0.19.0",
     file: "./fixtures/paseo-0.18.1-runtime.txt",
-    extraDependencies: { 310: {}, 312: {} },
+    dependencies: {
+      166: unistyleDependency,
+      296: colorScheme,
+      310: {},
+      312: {},
+      179: runtimeUtils,
+    },
+  },
+  {
+    label: "Paseo 0.20.2",
+    file: "./fixtures/paseo-0.20.2-runtime.txt",
+    dependencies: {
+      168: runtimeUtils,
+      285: colorScheme,
+      288: {},
+      290: {},
+      163: unistyleDependency,
+    },
   },
 ];
 let dom;
@@ -72,7 +93,7 @@ async function system(next) {
 }
 function loadRuntime(fixture) {
   let Runtime;
-  const dependencies = { ...sharedDependencies, ...fixture.extraDependencies };
+  const { dependencies } = fixture;
   // See fixtures/PROVENANCE.md for the Paseo releases verified against these modules.
   // Their only mocked dependencies here are enums, environment helpers, and DOM.
   vm.runInNewContext(readFileSync(new URL(fixture.file, import.meta.url), "utf8"), {
